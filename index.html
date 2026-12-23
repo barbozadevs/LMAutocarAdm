@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0c"><title>LM AutoCar — Control Center</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body><div id="introLoader" class="intro-loader" aria-label="Carregando LM AutoCar">
+  <div class="loader-grain"></div><div class="loader-line"></div>
+  <div class="loader-content">
+    <div class="loader-kicker"><span></span> LM AUTOCAR <span>EST. 2026</span></div>
+    <div class="loader-logo">LM<span>.</span></div>
+    <div class="loader-title">CONTROL <i>CENTER</i></div>
+    <div class="loader-bottom"><span>PRECISÃO EM CADA DETALHE</span><div class="loader-track"><b></b></div><strong id="loaderPercent">00</strong></div>
+  </div>
+  <div class="loader-corner">PRIVATE MANAGEMENT SYSTEM<br>AUTHORIZED ACCESS ONLY</div>
+</div>
+<div id="loginView" class="login-wrap"><div class="login-card"><div class="login-brand"><div class="brand-mark">LM<span>.</span></div><div><b>LM AUTOCAR</b><small>CONTROL CENTER</small></div></div><p class="eyebrow">ÁREA ADMINISTRATIVA / ACESSO RESTRITO</p><h1>A gestão da<br><em>LM AutoCar.</em></h1><p class="muted">Uma central de comando para cada operação.</p><form id="loginForm"><label>E-mail<input id="email" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input id="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label><button class="primary">ACESSAR PAINEL <span>↗</span></button><p id="loginError" class="error"></p></form><small>ACESSO RESTRITO • LM AUTOCAR</small></div></div>
+<div id="app" class="app hidden"><aside class="sidebar"><div class="brand"><div class="brand-mark">LM<span>.</span></div><div><b>LM AUTOCAR</b><small>CONTROL CENTER</small></div></div><nav id="nav"><button data-page="overview" class="active">▦ <span>Visão geral</span></button><button data-page="finance">＄ <span>Financeiro</span></button><button data-page="services">◇ <span>Serviços</span></button><button data-page="messages">✉ <span>Mensagens</span><i id="messageBadge" class="badge hidden">0</i></button><button data-page="clients">◎ <span>Clientes</span></button><button data-page="team" data-permission="manage_users">♙ <span>Equipe e acessos</span></button></nav><div class="side-bottom"><div class="user-chip"><div class="avatar" id="avatar">LM</div><div><b id="userName">Usuário</b><small id="userRole">Equipe</small></div></div><button id="logout" class="logout">↪ Sair da conta</button></div></aside>
+<main class="main"><header class="topbar"><div><p class="eyebrow" id="pageEyebrow">LM AUTOCAR / DASHBOARD</p><h2 id="pageTitle">Visão geral</h2></div><div class="top-right"><span class="live-dot">SISTEMA ONLINE</span><span id="today"></span></div></header><section id="content"></section><footer>LM AUTOCAR <span>•</span> CONTROL CENTER <span class="foot-right">GESTÃO INTELIGENTE</span></footer></main></div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-x" id="modalClose">×</button><div id="modalBody"></div></div></div><div id="toast" class="toast"></div>
+<script>
+(()=>{const l=document.getElementById('introLoader'),p=document.getElementById('loaderPercent'),start=performance.now(),duration=2900;function tick(t){let n=Math.min(100,Math.round((t-start)/duration*100));p.textContent=String(n).padStart(2,'0');if(n<100)requestAnimationFrame(tick);else{l.classList.add('loaded');setTimeout(()=>l.remove(),850)}}requestAnimationFrame(tick)})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>

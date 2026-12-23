@@ -1,0 +1,10 @@
+INTEGRAÇÃO DO FORMULÁRIO DO SITE COM O PAINEL
+
+O site atual abre o WhatsApp, mas não grava os pedidos. Para que apareçam em /messages no painel, adicione o mesmo arquivo config.js do painel na raiz do site (com URL e chave publishable/anon do Supabase), carregue o SDK e o script abaixo depois do script.js atual. O código mantém a abertura do WhatsApp e também salva a solicitação no banco.
+
+No index.html, antes de </body>, adicione:
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="lm-inbox.js"></script>
+
+Crie config.js na raiz usando config.example.js como modelo. Nunca use service_role no navegador.
